@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #1e2e22;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6db33f;
+  }
+}
+
+/* Presentation Mode styles */
+body.presentation-mode {
+  font-size: 1.125rem; /* 18px */
+}
+
+body.presentation-mode h1 {
+  font-size: 3.5rem;
+}
+
+body.presentation-mode h2 {
+  font-size: 2.75rem;
+}
+
+body.presentation-mode h3 {
+  font-size: 2rem;
+}
+
+/* Glow effects */
+.spring-glow {
+  box-shadow: 0 0 35px -5px rgba(109, 179, 63, 0.25);
+}
+
+.dark .spring-glow {
+  box-shadow: 0 0 45px -5px rgba(109, 179, 63, 0.35);
+}
+
+/* Custom animation utility */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 4s ease-in-out infinite;
+}
